@@ -1,0 +1,57 @@
+
+.add-section form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.add-section label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.add-section label:has(textarea) {
+  grid-column: 1 / -1;
+}
+
+.add-section input,
+.add-section textarea {
+  box-sizing: border-box;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  font: inherit;
+  color: var(--ink);
+  padding: 10px 12px;
+}
+
+.add-section input {
+  height: 44px;
+}
+
+.add-section textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.add-section form > button {
+  width: fit-content;
+  min-height: 44px;
+  padding: 0 18px;
+}
+
+@media (max-width: 720px) {
+  .add-section form {
+    grid-template-columns: 1fr;
+  }
+
+  .add-section label:has(textarea) {
+    grid-column: auto;
+  }
+}
